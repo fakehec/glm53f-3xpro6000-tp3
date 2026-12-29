@@ -1,0 +1,379 @@
+{
+ "ts": "2026-12-29T10:38:46Z",
+ "engine": "tensorfold-native 1.3.5",
+ "topology": "3x RTX PRO 6000 Blackwell Max-Q, TP3",
+ "note": "idle-engine run; numbers from engine rank0.log per-request lines",
+ "prefill": [
+  {
+   "target": 4096,
+   "prompt_tokens": 3534,
+   "cached": 0,
+   "wall_s": 3.795,
+   "engine": {
+    "logline": "[tensorfold] done cmpl-21e08a582e11bd6da9cce90852def15c prompt=3534 cached=0 thinking=False effort=none tokens=2 sha=803587242d2d finish=length rounds=1 accepted=0/1 ttft=3.782 decode=0.012 elapsed=3.794 queued=0.000 tok/s=84.0",
+    "prompt": "3534",
+    "cached": "0",
+    "ttft": "3.782",
+    "decode_s": "0.012",
+    "out_tokens": "2",
+    "accepted": "0",
+    "engine_tps": "84.0"
+   }
+  },
+  {
+   "target": 4096,
+   "prompt_tokens": 3533,
+   "cached": 0,
+   "wall_s": 3.786,
+   "engine": {
+    "logline": "[tensorfold] done cmpl-19a33bad3a5efbdc07cff7c1b389a43f prompt=3533 cached=0 thinking=False effort=none tokens=2 sha=803587242d2d finish=length rounds=1 accepted=0/1 ttft=3.772 decode=0.012 elapsed=3.784 queued=0.000 tok/s=84.4",
+    "prompt": "3533",
+    "cached": "0",
+    "ttft": "3.772",
+    "decode_s": "0.012",
+    "out_tokens": "2",
+    "accepted": "0",
+    "engine_tps": "84.4"
+   }
+  },
+  {
+   "target": 4096,
+   "prompt_tokens": 3556,
+   "cached": 0,
+   "wall_s": 3.806,
+   "engine": {
+    "logline": "[tensorfold] done cmpl-cd164d00d5026c2b8e28ed0ba6f30805 prompt=3556 cached=0 thinking=False effort=none tokens=2 sha=803587242d2d finish=length rounds=1 accepted=0/1 ttft=3.793 decode=0.012 elapsed=3.805 queued=0.000 tok/s=83.8",
+    "prompt": "3556",
+    "cached": "0",
+    "ttft": "3.793",
+    "decode_s": "0.012",
+    "out_tokens": "2",
+    "accepted": "0",
+    "engine_tps": "83.8"
+   }
+  },
+  {
+   "target": 16384,
+   "prompt_tokens": 13891,
+   "cached": 0,
+   "wall_s": 19.036,
+   "engine": {
+    "logline": "[tensorfold] done cmpl-03ed7f02792a12dd48ca585d0d7950d9 prompt=13891 cached=0 thinking=False effort=none tokens=2 sha=803587242d2d finish=length rounds=1 accepted=0/0 ttft=19.016 decode=0.019 elapsed=19.035 queued=0.000 tok/s=53.2",
+    "prompt": "13891",
+    "cached": "0",
+    "ttft": "19.016",
+    "decode_s": "0.019",
+    "out_tokens": "2",
+    "accepted": "0",
+    "engine_tps": "53.2"
+   }
+  },
+  {
+   "target": 16384,
+   "prompt_tokens": 13879,
+   "cached": 0,
+   "wall_s": 14.902,
+   "engine": {
+    "logline": "[tensorfold] done cmpl-b1deb2999655556d4bfc5ca1f5cb2b03 prompt=13879 cached=0 thinking=False effort=none tokens=2 sha=803587242d2d finish=length rounds=1 accepted=0/1 ttft=14.889 decode=0.012 elapsed=14.901 queued=0.015 tok/s=82.2",
+    "prompt": "13879",
+    "cached": "0",
+    "ttft": "14.889",
+    "decode_s": "0.012",
+    "out_tokens": "2",
+    "accepted": "0",
+    "engine_tps": "82.2"
+   }
+  },
+  {
+   "target": 16384,
+   "prompt_tokens": 13834,
+   "cached": 0,
+   "wall_s": 18.604,
+   "engine": {
+    "logline": "[tensorfold] done cmpl-80b25eb931a0f83bf29777ae1807c773 prompt=13834 cached=0 thinking=False effort=none tokens=2 sha=803587242d2d finish=length rounds=1 accepted=0/1 ttft=18.591 decode=0.012 elapsed=18.603 queued=0.378 tok/s=81.7",
+    "prompt": "13834",
+    "cached": "0",
+    "ttft": "18.591",
+    "decode_s": "0.012",
+    "out_tokens": "2",
+    "accepted": "0",
+    "engine_tps": "81.7"
+   }
+  },
+  {
+   "target": 65536,
+   "prompt_tokens": 55384,
+   "cached": 0,
+   "wall_s": 84.711,
+   "engine": {
+    "logline": "[tensorfold] done cmpl-019245bb9b4deb5237baec29c8cc4cd9 prompt=55384 cached=0 thinking=False effort=none tokens=2 sha=803587242d2d finish=length rounds=1 accepted=0/1 ttft=84.697 decode=0.013 elapsed=84.710 queued=0.670 tok/s=78.4",
+    "prompt": "55384",
+    "cached": "0",
+    "ttft": "84.697",
+    "decode_s": "0.013",
+    "out_tokens": "2",
+    "accepted": "0",
+    "engine_tps": "78.4"
+   }
+  },
+  {
+   "target": 65536,
+   "prompt_tokens": 55349,
+   "cached": 0,
+   "wall_s": 64.068,
+   "engine": {
+    "logline": "[tensorfold] done cmpl-ed49b5e45266df653a114c2f0f8576c1 prompt=55349 cached=0 thinking=False effort=none tokens=2 sha=803587242d2d finish=length rounds=1 accepted=0/1 ttft=64.053 decode=0.012 elapsed=64.065 queued=0.000 tok/s=80.8",
+    "prompt": "55349",
+    "cached": "0",
+    "ttft": "64.053",
+    "decode_s": "0.012",
+    "out_tokens": "2",
+    "accepted": "0",
+    "engine_tps": "80.8"
+   }
+  },
+  {
+   "target": 65536,
+   "prompt_tokens": 55436,
+   "cached": 0,
+   "wall_s": 60.242,
+   "engine": {
+    "logline": "[tensorfold] done cmpl-e23336640b567e080e44817907acec3a prompt=55436 cached=0 thinking=False effort=none tokens=2 sha=803587242d2d finish=length rounds=1 accepted=0/1 ttft=60.228 decode=0.012 elapsed=60.240 queued=0.000 tok/s=80.9",
+    "prompt": "55436",
+    "cached": "0",
+    "ttft": "60.228",
+    "decode_s": "0.012",
+    "out_tokens": "2",
+    "accepted": "0",
+    "engine_tps": "80.9"
+   }
+  }
+ ],
+ "decode": [
+  {
+   "kind": "prose",
+   "prompt_tokens": 40,
+   "completion_tokens": 512,
+   "wall_s": 1.579,
+   "e2e_tok_s": 324.3,
+   "engine": {
+    "logline": "[tensorfold] done cmpl-76d3454ad658c769fcd75117ffa1a4b3 prompt=40 cached=0 thinking=False effort=none tokens=512 sha=a82e736d3d63 finish=length rounds=90 accepted=421/425 ttft=0.082 decode=1.495 elapsed=1.577 queued=0.000 tok/s=341.8",
+    "prompt": "40",
+    "cached": "0",
+    "ttft": "0.082",
+    "decode_s": "1.495",
+    "out_tokens": "512",
+    "accepted": "421",
+    "engine_tps": "341.8"
+   }
+  },
+  {
+   "kind": "prose",
+   "prompt_tokens": 41,
+   "completion_tokens": 512,
+   "wall_s": 2.002,
+   "e2e_tok_s": 255.7,
+   "engine": {
+    "logline": "[tensorfold] done cmpl-300cbd34e101d373c92c53fbe524500e prompt=41 cached=0 thinking=False effort=none tokens=512 sha=9a5694dc37ad finish=length rounds=131 accepted=380/386 ttft=0.083 decode=1.918 elapsed=2.001 queued=0.000 tok/s=266.4",
+    "prompt": "41",
+    "cached": "0",
+    "ttft": "0.083",
+    "decode_s": "1.918",
+    "out_tokens": "512",
+    "accepted": "380",
+    "engine_tps": "266.4"
+   }
+  },
+  {
+   "kind": "prose",
+   "prompt_tokens": 41,
+   "completion_tokens": 512,
+   "wall_s": 2.078,
+   "e2e_tok_s": 246.3,
+   "engine": {
+    "logline": "[tensorfold] done cmpl-27871e5971300d88bd38b9905de7f5e3 prompt=41 cached=0 thinking=False effort=none tokens=512 sha=3a891f629b81 finish=length rounds=145 accepted=366/400 ttft=0.083 decode=1.994 elapsed=2.077 queued=0.000 tok/s=256.2",
+    "prompt": "41",
+    "cached": "0",
+    "ttft": "0.083",
+    "decode_s": "1.994",
+    "out_tokens": "512",
+    "accepted": "366",
+    "engine_tps": "256.2"
+   }
+  },
+  {
+   "kind": "prose",
+   "prompt_tokens": 41,
+   "completion_tokens": 512,
+   "wall_s": 1.498,
+   "e2e_tok_s": 341.7,
+   "engine": {
+    "logline": "[tensorfold] done cmpl-e12471fcced5985c461137058156e827 prompt=41 cached=0 thinking=False effort=none tokens=512 sha=2bc90d9466ef finish=length rounds=80 accepted=431/436 ttft=0.083 decode=1.414 elapsed=1.497 queued=0.000 tok/s=361.4",
+    "prompt": "41",
+    "cached": "0",
+    "ttft": "0.083",
+    "decode_s": "1.414",
+    "out_tokens": "512",
+    "accepted": "431",
+    "engine_tps": "361.4"
+   }
+  },
+  {
+   "kind": "code",
+   "prompt_tokens": 40,
+   "completion_tokens": 512,
+   "wall_s": 1.993,
+   "e2e_tok_s": 256.9,
+   "engine": {
+    "logline": "[tensorfold] done cmpl-0f5da28702ae4caebff11b96c083399e prompt=40 cached=0 thinking=False effort=none tokens=512 sha=9a5694dc37ad finish=length rounds=131 accepted=381/384 ttft=0.082 decode=1.910 elapsed=1.992 queued=0.000 tok/s=267.5",
+    "prompt": "40",
+    "cached": "0",
+    "ttft": "0.082",
+    "decode_s": "1.910",
+    "out_tokens": "512",
+    "accepted": "381",
+    "engine_tps": "267.5"
+   }
+  },
+  {
+   "kind": "code",
+   "prompt_tokens": 41,
+   "completion_tokens": 512,
+   "wall_s": 1.718,
+   "e2e_tok_s": 298.1,
+   "engine": {
+    "logline": "[tensorfold] done cmpl-8d4349d2c90f50e3eb2e6672fc0ad49c prompt=41 cached=0 thinking=False effort=none tokens=512 sha=2457a3d4ce82 finish=length rounds=105 accepted=406/408 ttft=0.081 decode=1.635 elapsed=1.717 queued=0.000 tok/s=312.5",
+    "prompt": "41",
+    "cached": "0",
+    "ttft": "0.081",
+    "decode_s": "1.635",
+    "out_tokens": "512",
+    "accepted": "406",
+    "engine_tps": "312.5"
+   }
+  },
+  {
+   "kind": "code",
+   "prompt_tokens": 41,
+   "completion_tokens": 512,
+   "wall_s": 1.455,
+   "e2e_tok_s": 352.0,
+   "engine": {
+    "logline": "[tensorfold] done cmpl-61217906459f3d76fbc17252113282b3 prompt=41 cached=0 thinking=False effort=none tokens=512 sha=4ed46011287f finish=length rounds=77 accepted=434/435 ttft=0.082 decode=1.371 elapsed=1.454 queued=0.000 tok/s=372.7",
+    "prompt": "41",
+    "cached": "0",
+    "ttft": "0.082",
+    "decode_s": "1.371",
+    "out_tokens": "512",
+    "accepted": "434",
+    "engine_tps": "372.7"
+   }
+  },
+  {
+   "kind": "code",
+   "prompt_tokens": 41,
+   "completion_tokens": 512,
+   "wall_s": 1.602,
+   "e2e_tok_s": 319.6,
+   "engine": {
+    "logline": "[tensorfold] done cmpl-41b48b36890d49f79b0749f8ac7a455c prompt=41 cached=0 thinking=False effort=none tokens=512 sha=b53d6ca2f72f finish=length rounds=89 accepted=422/424 ttft=0.082 decode=1.519 elapsed=1.601 queued=0.000 tok/s=336.3",
+    "prompt": "41",
+    "cached": "0",
+    "ttft": "0.082",
+    "decode_s": "1.519",
+    "out_tokens": "512",
+    "accepted": "422",
+    "engine_tps": "336.3"
+   }
+  }
+ ],
+ "conc4": [
+  {
+   "wall_s": 3.446,
+   "total_tokens": 1536,
+   "aggregate_tok_s": 445.7,
+   "per_req": [
+    {
+     "wall_s": 3.028,
+     "ct": 384
+    },
+    {
+     "wall_s": 3.004,
+     "ct": 384
+    },
+    {
+     "wall_s": 3.043,
+     "ct": 384
+    },
+    {
+     "wall_s": 3.043,
+     "ct": 384
+    }
+   ],
+   "engines": [
+    "129.7",
+    "137.9",
+    "132.4",
+    "139.7"
+   ]
+  },
+  {
+   "wall_s": 3.48,
+   "total_tokens": 1536,
+   "aggregate_tok_s": 441.4,
+   "per_req": [
+    {
+     "wall_s": 3.041,
+     "ct": 384
+    },
+    {
+     "wall_s": 3.077,
+     "ct": 384
+    },
+    {
+     "wall_s": 3.039,
+     "ct": 384
+    },
+    {
+     "wall_s": 3.077,
+     "ct": 384
+    }
+   ],
+   "engines": [
+    "132.7",
+    "138.1",
+    "136.3",
+    "127.7"
+   ]
+  },
+  {
+   "wall_s": 4.465,
+   "total_tokens": 1536,
+   "aggregate_tok_s": 344.0,
+   "per_req": [
+    {
+     "wall_s": 2.92,
+     "ct": 384
+    },
+    {
+     "wall_s": 2.92,
+     "ct": 384
+    },
+    {
+     "wall_s": 4.063,
+     "ct": 384
+    },
+    {
+     "wall_s": 1.914,
+     "ct": 384
+    }
+   ],
+   "engines": [
+    "134.7",
+    "142.3",
+    "97.9",
+    "237.6"
+   ]
+  }
+ ]
+}

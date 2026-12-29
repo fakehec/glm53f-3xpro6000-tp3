@@ -1,0 +1,74 @@
+Subject: [PATCH] glm cuda: split sends to one peer at a time
+
+--- a/zig/src/families/glm/cuda_relay.zig
++++ b/zig/src/families/glm/cuda_relay.zig
+@@ -59,47 +59,53 @@
+     }
+ };
+ 
+-/// Split's direct exchange of a piece's partials: each rank's block of every owner's rows straight to that owner.
++/// Split's direct exchange of a piece's partials: each rank's block of every owner's rows straight to that owner, one
++/// peer a group (step s: to rank + s, from rank - s). A GPU writing to two peers over PCIe at once is far slower (three
++/// RTX PRO 6000, NCCL 2.30.7: 4.9 ms a piece in one group, 0.21 in two); at two ranks this is the one group as before.
+ pub fn splitPartials(lib: *const cuda.nccl.Library, comm: cuda.nccl.Comm, side: cuda.Stream, x: Relay, room: u64, part: u64, lo: usize, dims: usize) !void {
+-    try lib.group(Direct{ .lib = lib, .comm = comm, .side = side, .x = x, .base = room, .part = part, .lo = lo, .dims = dims }, Direct.partials);
++    for (1..x.world) |s| try lib.group(Direct{ .lib = lib, .comm = comm, .side = side, .x = x, .s = s, .base = room, .part = part, .lo = lo, .dims = dims }, Direct.partials);
+ }
+ 
+-/// Split's direct exchange of a piece's glued rows (`rows_of`, bf16): each rank's own rows straight to every rank.
++/// Split's direct exchange of a piece's glued rows (`rows_of`, bf16): each rank's own rows straight to every rank, one peer a group.
+ pub fn splitGlued(lib: *const cuda.nccl.Library, comm: cuda.nccl.Comm, side: cuda.Stream, x: Relay, rows_of: u64, lo: usize, dims: usize) !void {
+-    try lib.group(Direct{ .lib = lib, .comm = comm, .side = side, .x = x, .base = rows_of, .lo = lo, .dims = dims }, Direct.glued);
++    for (1..x.world) |s| try lib.group(Direct{ .lib = lib, .comm = comm, .side = side, .x = x, .s = s, .base = rows_of, .lo = lo, .dims = dims }, Direct.glued);
+ }
+ 
+-/// A direct exchange's postings, every peer's send and receive, which `Library.group` puts in one group.
++/// Step `s` of a direct exchange: one peer's send and another's receive, which `Library.group` puts in one group.
+ const Direct = struct {
+     lib: *const cuda.nccl.Library,
+     comm: cuda.nccl.Comm,
+     side: cuda.Stream,
+     x: Relay,
++    s: usize,
+     base: u64, // the piece's room (partials) or the glued rows
+     part: u64 = 0, // this rank's partial (partials)
+     lo: usize,
+     dims: usize,
+ 
+-    fn post(t: Direct, peer: usize, src: u64, out: usize, dst: u64, in: usize, ty: cuda.nccl.DataType) !void {
+-        try t.lib.check(t.lib.api.ncclSend(src, out, ty, @intCast(peer), t.comm, t.side.handle), "ncclSend");
+-        try t.lib.check(t.lib.api.ncclRecv(dst, in, ty, @intCast(peer), t.comm, t.side.handle), "ncclRecv");
++    fn to(t: Direct) usize {
++        return (t.x.rank + t.s) % t.x.world;
++    }
++    fn send(t: Direct, src: u64, count: usize, ty: cuda.nccl.DataType) !void {
++        try t.lib.check(t.lib.api.ncclSend(src, count, ty, @intCast(t.to()), t.comm, t.side.handle), "ncclSend");
++    }
++    fn recv(t: Direct, dst: u64, count: usize, ty: cuda.nccl.DataType) !void {
++        try t.lib.check(t.lib.api.ncclRecv(dst, count, ty, @intCast(t.x.takenFrom(t.s)), t.comm, t.side.handle), "ncclRecv");
+     }
+     fn partials(t: Direct) anyerror!void {
+         const x = t.x;
+         const mine = x.rows(x.rank);
+         const own = mine[1] - mine[0];
+-        for (0..x.world) |peer| if (peer != x.rank) {
+-            const theirs = x.rows(peer);
+-            try t.post(peer, t.part + (t.lo + theirs[0]) * t.dims * 4, (theirs[1] - theirs[0]) * t.dims, t.base + peer * own * t.dims * 4, own * t.dims, .f32);
+-        };
++        const theirs = x.rows(t.to());
++        try t.send(t.part + (t.lo + theirs[0]) * t.dims * 4, (theirs[1] - theirs[0]) * t.dims, .f32);
++        try t.recv(t.base + x.takenFrom(t.s) * own * t.dims * 4, own * t.dims, .f32);
+     }
+     fn glued(t: Direct) anyerror!void {
+         const x = t.x;
+         const mine = x.rows(x.rank);
+-        for (0..x.world) |peer| if (peer != x.rank) {
+-            const theirs = x.rows(peer);
+-            try t.post(peer, t.base + (t.lo + mine[0]) * t.dims * 2, (mine[1] - mine[0]) * t.dims, t.base + (t.lo + theirs[0]) * t.dims * 2, (theirs[1] - theirs[0]) * t.dims, .bf16);
+-        };
++        const got = x.rows(x.takenFrom(t.s));
++        try t.send(t.base + (t.lo + mine[0]) * t.dims * 2, (mine[1] - mine[0]) * t.dims, .bf16);
++        try t.recv(t.base + (t.lo + got[0]) * t.dims * 2, (got[1] - got[0]) * t.dims, .bf16);
+     }
+ };
+ 

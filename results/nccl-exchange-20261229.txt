@@ -1,0 +1,26 @@
+bench/nccl_exchange.py on 3x RTX PRO 6000 Blackwell Max-Q, NCCL 2.30.7, driver 595.112.07, the model loaded but idle.
+
+== default channels (1)
+all-gather, whole partials             0.635 ms
+send/recv, all peers in one group      5.044 ms
+send/recv, one peer a group            0.375 ms
+all-gather, glued rows                 0.118 ms
+one peer a group, glued rows           0.194 ms
+== default channels (2)
+all-gather, whole partials             0.637 ms
+send/recv, all peers in one group      4.927 ms
+send/recv, one peer a group            0.373 ms
+all-gather, glued rows                 0.119 ms
+one peer a group, glued rows           0.199 ms
+== NCCL_MIN_P2P_NCHANNELS=8 NCCL_MAX_P2P_NCHANNELS=8
+all-gather, whole partials             0.646 ms
+send/recv, all peers in one group      4.381 ms
+send/recv, one peer a group            0.216 ms
+all-gather, glued rows                 0.119 ms
+one peer a group, glued rows           0.121 ms
+== default channels, two GPUs
+all-gather, whole partials             0.380 ms
+send/recv, all peers in one group      0.107 ms
+send/recv, one peer a group            0.107 ms
+all-gather, glued rows                 0.076 ms
+one peer a group, glued rows           0.061 ms

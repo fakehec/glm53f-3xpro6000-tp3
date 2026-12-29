@@ -1,0 +1,6 @@
+bench/glm53_quality.py on the corrected engine
+
+short, one at a time         30/30
+short, 12 at once            48/48
+needle, 8 texts at once      12/12
+reasoning                    9/9
